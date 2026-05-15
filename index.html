@@ -657,6 +657,26 @@
     font-size: 11px;
     color: var(--color-text-secondary);
   }
+  .health-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .health-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .health-badge[data-tone="good"]    { background: rgba(29, 158, 117, 0.12); color: var(--color-teal-900); }
+  .health-badge[data-tone="neutral"] { background: rgba(29, 158, 117, 0.08); color: var(--color-teal-900); }
+  .health-badge[data-tone="warn"]    { background: rgba(239, 159, 39, 0.14); color: var(--color-star-stroke); }
   .panel-rows {
     display: flex;
     flex-direction: column;
@@ -837,10 +857,6 @@
         Requests
       </a>
     </nav>
-    <a href="#" class="signout">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14 8l-4 4 4 4"/><path d="M10 12h8"/></svg>
-      Sign Out
-    </a>
   </aside>
 
   <!-- ===== Main column ===== -->
@@ -1177,6 +1193,16 @@
   }
 
   // ===== Panel composition =====
+  // Concentration → label mapping (Herfindahl-Hirschman style: sum of squared %).
+  //  <3500  → very diversified
+  //  <5500  → focused/specialized practice
+  //  ≥5500  → highly concentrated
+  function getPanelHealth(items) {
+    const hhi = items.reduce((s, x) => s + x.percent * x.percent, 0);
+    if (hhi < 3500) return { label: "Healthy mix",     tone: "good"    };
+    if (hhi < 5500) return { label: "Specialized",     tone: "neutral" };
+    return                   { label: "Highly concentrated", tone: "warn" };
+  }
   function renderPanelComposition() {
     const card = document.getElementById("panel-comp");
     const max = Math.max(...data.panelComposition.map(d => d.percent));
@@ -1195,10 +1221,11 @@
       `;
     }).join("");
 
+    const health = getPanelHealth(data.panelComposition);
     card.innerHTML = `
       <div class="panel-card-header">
         <div class="panel-card-title">Panel composition</div>
-        <div class="panel-card-sub">By visit type</div>
+        <span class="health-badge" data-tone="${health.tone}">${health.label}</span>
       </div>
       <div class="panel-rows">${rows}</div>
     `;
