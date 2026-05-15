@@ -1199,8 +1199,8 @@
   //  ≥5500  → highly concentrated
   function getPanelHealth(items) {
     const hhi = items.reduce((s, x) => s + x.percent * x.percent, 0);
-    if (hhi < 3500) return { label: "Healthy mix",     tone: "good"    };
-    if (hhi < 5500) return { label: "Specialized",     tone: "neutral" };
+    if (hhi < 3500) return { label: "Diversified",         tone: "good" };
+    if (hhi < 5500) return { label: "Healthy",             tone: "good" };
     return                   { label: "Highly concentrated", tone: "warn" };
   }
   function renderPanelComposition() {
