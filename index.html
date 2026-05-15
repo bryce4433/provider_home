@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mochi Health — Home</title>
+<style>
+  :root {
+    color-scheme: light;
+    /* Surfaces */
+    --color-background-page: #F4F6FB;
+    --color-background-primary: #FFFFFF;
+    --color-background-muted: #EEF1F8;
+
+    /* Text */
+    --color-text-primary: #0B1B3D;
+    --color-text-secondary: #6B7588;
+    --color-text-tertiary: #97A1B5;
+
+    /* Borders */
+    --color-border-tertiary: #E5E9F2;
+    --color-border-secondary: #CDD4E2;
+
+    /* Brand (Mochi cobalt) */
+    --color-brand-navy: #1E47CC;
+    --color-brand-navy-deep: #0F2A85;
+    --color-brand-nav-active: #3B5FE0;
+    --color-brand-button: #14296B;
+
+    /* Clinical teal palette */
+    --color-teal-900: #0F6E56;
+    --color-teal-700: #1D9E75;
+    --color-teal-500: #5DCAA5;
+    --color-teal-300: #9FE1CB;
+    --color-teal-tint: rgba(29, 158, 117, 0.25);
+
+    /* Star */
+    --color-star-fill: #EF9F27;
+    --color-star-stroke: #BA7517;
+
+    /* Radii */
+    --border-radius-sm: 6px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+  }
+
+  /* Prototype renders light-only to match the existing Mochi home page.
+     Dark-mode variables can be re-introduced later via prefers-color-scheme. */
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    color: var(--color-text-primary);
+    background: var(--color-brand-navy-deep);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== App shell ===== */
+  .app {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+    background: var(--color-brand-navy);
+    padding: 6px;
+    gap: 0;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar {
+    background: var(--color-brand-navy);
+    color: #FFFFFF;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .logo {
+    color: #FFFFFF;
+    padding: 0 8px;
+    line-height: 1;
+  }
+  .logo-mark {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+  .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    font-size: 14px;
+  }
+  .nav a:hover { background: rgba(255,255,255,0.06); }
+  .nav a.active {
+    background: var(--color-brand-nav-active);
+    color: #FFFFFF;
+  }
+  .nav svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .signout {
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  /* ===== Main column ===== */
+  .main {
+    background: var(--color-background-page);
+    border-radius: 16px 0 0 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background: var(--color-background-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .topbar-title { display: flex; align-items: baseline; gap: 12px; }
+  .topbar h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+  .topbar-period {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+  /* ===== Topbar icons ===== */
+  .topbar-home {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .icon-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--color-text-primary);
+    transition: background 120ms ease;
+  }
+  .icon-btn:hover { background: var(--color-background-muted); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-dot {
+    position: absolute;
+    top: 7px; right: 7px;
+    width: 8px; height: 8px;
+    background: #E0414B;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-background-primary);
+  }
+  .icon-badge {
+    position: absolute;
+    top: 4px; right: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    background: var(--color-teal-900);
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    border: 1.5px solid var(--color-background-primary);
+  }
+
+  .content {
+    padding: 24px 32px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    align-items: start;
+  }
+  .clinical-dashboard { min-width: 0; }
+
+  /* ===== Existing-page cards (Next Visit / Action Items) ===== */
+  .top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .panel {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 18px 20px;
+  }
+  .panel h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .visit-patient { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--color-background-muted);
+    display: grid; place-items: center;
+    color: var(--color-text-tertiary);
+  }
+  .visit-meta-label { font-size: 11px; color: var(--color-text-secondary); }
+  .visit-meta-value { font-size: 14px; color: var(--color-text-primary); }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .visit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn {
+    padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--color-brand-button);
+    background: transparent;
+    color: var(--color-brand-button);
+    font-family: inherit;
+  }
+  .btn.primary {
+    background: var(--color-brand-button);
+    color: #FFFFFF;
+  }
+  .action-items-empty {
+    background: var(--color-background-muted);
+    border-radius: var(--border-radius-md);
+    height: 140px;
+  }
+
+  /* ============================================================
+     CLINICAL OPS DASHBOARD (the new section)
+     ============================================================ */
+  .clinical-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* --- Dashboard header row --- */
+  .dash-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 4px;
+  }
+  .greeting-block { display: flex; flex-direction: column; gap: 2px; }
+  .greeting {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+  .greeting-period {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Patient search in dashboard header row */
+  .dash-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 999px;
+    padding: 8px 14px;
+    width: 100%;
+    max-width: 320px;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .dash-search:focus-within {
+    border-color: var(--color-border-secondary);
+    box-shadow: 0 0 0 3px rgba(30, 71, 204, 0.08);
+  }
+  .dash-search svg { color: var(--color-text-tertiary); flex-shrink: 0; }
+  .dash-search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    width: 100%;
+  }
+  .dash-search input::placeholder { color: var(--color-text-tertiary); }
+  .dash-title-block { display: flex; flex-direction: column; gap: 2px; }
+  .dash-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+  .dash-subtitle {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  /* --- Patient experience (2-line stack: label + rating row) --- */
+  .pex-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .pex-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .pex-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stars { display: inline-flex; gap: 2px; }
+  .pex-score {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .pex-context {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+  .pex-context strong {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  /* --- Inbox row (Messages + Tasks) --- */
+  .inbox-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 12px;
+  }
+  .inbox-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .inbox-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .inbox-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .inbox-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-teal-900);
+    text-decoration: none;
+  }
+  .inbox-link:hover { text-decoration: underline; }
+
+  /* Message item */
+  .msg-list, .task-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .msg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    background: transparent;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+  }
+  .msg-item:first-child { border-top: 0; padding-top: 4px; }
+  .msg-item:hover { background: var(--color-background-muted); }
+  .msg-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--color-teal-900);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .msg-body { min-width: 0; flex: 1; }
+  .msg-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+  .msg-snippet {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Task item */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    background: transparent;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+  }
+  .task-item:first-child { border-top: 0; padding-top: 4px; }
+  .task-item:hover { background: var(--color-background-muted); }
+  .task-icon {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--color-text-tertiary);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .task-body { min-width: 0; flex: 1; }
+  .task-title {
+    font-size: 13px;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+  .task-meta {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* --- Metrics section header --- */
+  .metrics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 22px;
+    margin-top: 8px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+  }
+  .metrics-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .metrics-section-title {
+    /* Match .greeting type so it reads as a peer heading */
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  /* --- Cluster ---- */
+  .cluster { display: flex; flex-direction: column; gap: 8px; }
+  .cluster-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    margin-left: 2px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* --- Stat card --- */
+  .stat-card {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 120ms ease, transform 120ms ease;
+    color: inherit;
+  }
+  .stat-card:hover {
+    border-color: var(--color-border-secondary);
+  }
+  .stat-card:focus-visible {
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: 2px;
+  }
+  .stat-card:active { transform: translateY(0.5px); }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+  }
+  .stat-value {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .stat-suffix {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  /* --- Peer bar --- */
+  .peer-bar {
+    position: relative;
+    height: 4px;
+    width: 100%;
+    background: var(--color-background-muted);
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .peer-bar-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: var(--color-teal-700);
+    border-radius: 999px;
+  }
+  .peer-bar-marker {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 8px;
+    background: var(--color-text-primary);
+    border-radius: 1px;
+    transform: translateX(-1px);
+  }
+
+  /* --- Sweet spot bar --- */
+  .sweet-bar {
+    position: relative;
+    height: 4px;
+    width: 100%;
+    background: var(--color-background-muted);
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .sweet-bar-zone {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var(--color-teal-tint);
+    border-radius: 999px;
+  }
+  .sweet-bar-marker {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 8px;
+    background: var(--color-text-primary);
+    border-radius: 1px;
+    transform: translateX(-1px);
+  }
+
+  /* --- Panel composition --- */
+  .panel-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .panel-card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .panel-card-sub {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+  .panel-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel-row { display: flex; flex-direction: column; gap: 5px; }
+  .panel-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+  }
+  .panel-row-label { color: var(--color-text-primary); }
+  .panel-row-pct {
+    color: var(--color-teal-900);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-track {
+    height: 7px;
+    width: 100%;
+    background: var(--color-background-muted);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .panel-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* ===== Schedule rail ===== */
+  .schedule-rail {
+    position: sticky;
+    top: 24px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+  }
+  .schedule-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .schedule-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .schedule-fullview {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-teal-900);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .schedule-fullview:hover { text-decoration: underline; }
+  .schedule-date {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+  .schedule-grid {
+    position: relative;
+    margin-top: 4px;
+  }
+  .schedule-hour {
+    position: relative;
+    height: 56px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding-top: 6px;
+  }
+  .schedule-hour:last-child { border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .schedule-hour-label {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    width: 36px;
+  }
+  .schedule-appt {
+    position: absolute;
+    left: 44px;
+    right: 4px;
+    background: var(--color-teal-tint);
+    border-left: 2px solid var(--color-teal-700);
+    border-radius: 6px;
+    padding: 3px 8px 5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: filter 120ms ease;
+  }
+  .schedule-appt:hover { filter: brightness(0.97); }
+  .schedule-appt-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .schedule-appt-meta {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .schedule-empty {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    padding: 24px 0;
+  }
+
+  @media (max-width: 1100px) {
+    .content { grid-template-columns: 1fr; }
+    .schedule-rail { position: static; max-height: none; }
+  }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { border-radius: 0; }
+    .grid-2, .grid-3, .inbox-row { grid-template-columns: 1fr; }
+    .content { padding: 16px; }
+    .topbar { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== Sidebar (existing chrome) ===== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">mochi</div>
+      <div class="logo-sub">HEALTH</div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Home
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2h16l-2-2z"/><path d="M10 20a2 2 0 004 0"/></svg>
+        Notifications
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+        Profile
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+        Profile
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20a7 7 0 0114 0"/><path d="M14 20a5 5 0 018-4"/></svg>
+        Patients
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        Encounters
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 11-3-6.2L21 4v5h-5"/></svg>
+        Messages
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+        Requests
+      </a>
+    </nav>
+    <a href="#" class="signout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14 8l-4 4 4 4"/><path d="M10 12h8"/></svg>
+      Sign Out
+    </a>
+  </aside>
+
+  <!-- ===== Main column ===== -->
+  <main class="main">
+    <header class="topbar">
+      <h1 class="topbar-home">Home</h1>
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button" aria-label="Messages" onclick="console.log('messages')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+          </svg>
+          <span class="icon-badge" aria-label="3 unread">3</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Notifications" onclick="console.log('notifications')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 16v-5a6 6 0 10-12 0v5l-2 2h16l-2-2z"/>
+            <path d="M10 20a2 2 0 004 0"/>
+          </svg>
+          <span class="icon-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ============ Clinical Operations Dashboard ============ -->
+      <section class="clinical-dashboard" id="clinical-dashboard">
+        <!-- Header row: greeting (left) + Patient search (right) -->
+        <div class="dash-header">
+          <div class="greeting-block">
+            <h2 class="greeting" id="greeting"></h2>
+            <div class="greeting-period" id="greeting-period"></div>
+          </div>
+          <form class="dash-search" role="search" onsubmit="event.preventDefault(); console.log('searchPatient', this.querySelector('input').value);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input type="search" placeholder="Search patients" aria-label="Search patients" />
+          </form>
+        </div>
+
+        <!-- Inbox row: Tasks + Messages -->
+        <div class="inbox-row">
+          <section class="inbox-card">
+            <div class="inbox-header">
+              <span class="inbox-title">Actionable tasks</span>
+              <a href="#" class="inbox-link">View All →</a>
+            </div>
+            <div class="task-list" id="task-list"></div>
+          </section>
+          <section class="inbox-card">
+            <div class="inbox-header">
+              <span class="inbox-title">Messages</span>
+              <a href="#" class="inbox-link">View All →</a>
+            </div>
+            <div class="msg-list" id="msg-list"></div>
+          </section>
+        </div>
+
+        <!-- ============ My Provider Metrics ============ -->
+        <div class="metrics-section">
+          <div class="metrics-section-header">
+            <h2 class="metrics-section-title">My Provider Metrics</h2>
+            <div class="pex-inline" id="pex-card"><!-- injected --></div>
+          </div>
+
+          <!-- Patient communication -->
+          <div class="cluster">
+            <div class="cluster-label">Patient communication</div>
+            <div class="grid-2" id="grid-comm"></div>
+          </div>
+
+          <!-- Patient engagement -->
+          <div class="cluster">
+            <div class="cluster-label">Patient engagement</div>
+            <div class="grid-3" id="grid-eng"></div>
+          </div>
+
+          <!-- Visit time -->
+          <div class="cluster">
+            <div class="cluster-label">Visit time</div>
+            <div class="grid-3" id="grid-visit"></div>
+          </div>
+
+          <!-- Panel composition -->
+          <div class="cluster">
+            <div class="cluster-label">Panel composition</div>
+            <div class="panel-card" id="panel-comp"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Today's Schedule (right rail) ============ -->
+      <aside class="schedule-rail" id="schedule-rail">
+        <div class="schedule-header">
+          <span class="schedule-title">Today's Schedule</span>
+          <a href="#" class="schedule-fullview">Full View →</a>
+        </div>
+        <div class="schedule-date" id="schedule-date"></div>
+        <div class="schedule-grid" id="schedule-grid"></div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  // ===== Hardcoded prototype data =====
+  const data = {
+    period: "March 2026",
+    providerName: "Dr. Hendrix",
+    patientExperience: { rating: 3.5, percentRated: 74 },
+    communication: {
+      messageResponse: { display: "2h 14m", peerPercentile: 78 },
+      refillResponse:  { display: "4h 02m", peerPercentile: 54 }
+    },
+    engagement: {
+      noShow:     { rate: 4.2, peerMedian: 6.8, count: 7,  total: 167 },
+      lateCancel: { rate: 7.1, peerMedian: 8.4, count: 12, total: 167 },
+      retention:  { rate: 91.3, peerMedian: 88.1, activePatients: 412 }
+    },
+    visitTime: {
+      utilization:  { value: 85, sweetSpotMin: 75, sweetSpotMax: 95 },
+      avgDuration:  { actual: 17, scheduled: 20 },
+      aiScribe:     { hoursSaved: 4.2, percentOfVisits: 73 }
+    },
+    panelComposition: [
+      { label: "Weight loss only",    percent: 66, color: "#0F6E56" },
+      { label: "Wellness Plus",       percent: 18, color: "#1D9E75" },
+      { label: "Non-WL medications",  percent: 10, color: "#5DCAA5" },
+      { label: "Pediatrics",          percent: 6,  color: "#9FE1CB" }
+    ],
+    inbox: {
+      messages: [
+        { initials: "MJ", name: "Mick Jagger",   snippet: "Patient requested diagnosis or treatment recommendation" },
+        { initials: "PS", name: "Patti Smith",   snippet: "Following up on lab results from last week — when can we discuss?" },
+        { initials: "DB", name: "David Bowie",   snippet: "Question about medication side effects since starting last Monday" },
+        { initials: "TT", name: "Tina Turner",   snippet: "Requesting prescription refill for ongoing treatment" }
+      ],
+      tasks: [
+        { title: "Sign 3 encounter notes",          meta: "From yesterday" },
+        { title: "Review cardiology referral",      meta: "Stevie Nicks" },
+        { title: "Co-sign note from resident",      meta: "Freddie Mercury · 2 days old" },
+        { title: "Approve refill request",          meta: "Janis Joplin" }
+      ]
+    },
+    schedule: {
+      // 24h decimal times; rendered grid spans 7am–5pm
+      startHour: 7,
+      endHour: 18, // exclusive (last row label = 5pm)
+      appointments: [
+        { start: 9.0,   end: 9.5,   name: "Stevie Nicks",     type: "Follow-up" },
+        { start: 10.0,  end: 10.5,  name: "Robert Plant",     type: "Intake" },
+        { start: 11.5,  end: 12.0,  name: "Janis Joplin",     type: "Refill review" },
+        { start: 14.0,  end: 14.5,  name: "Freddie Mercury",  type: "Follow-up" },
+        { start: 15.5,  end: 16.0,  name: "Joan Jett",        type: "Follow-up" }
+      ]
+    }
+  };
+
+  // ===== Star SVG (single star, 22x22 viewBox, half via clipPath) =====
+  // Each instance gets its own clipPath id so multiple stars coexist.
+  let _starId = 0;
+  function starSvg(fillType /* "full" | "half" | "empty" */) {
+    const id = "star-clip-" + (_starId++);
+    const path =
+      "M11 1.6l2.94 5.95 6.57.96-4.75 4.63 1.12 6.54L11 16.6l-5.88 3.09 1.12-6.54L1.49 8.51l6.57-.96L11 1.6z";
+    const stroke = "var(--color-star-stroke)";
+    const fill = "var(--color-star-fill)";
+    if (fillType === "full") {
+      return `
+        <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="${path}" fill="${fill}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>
+        </svg>`;
+    }
+    if (fillType === "empty") {
+      return `
+        <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="${path}" fill="none" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>
+        </svg>`;
+    }
+    // half: outline base + clipped fill on left half
+    return `
+      <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">
+        <defs>
+          <clipPath id="${id}">
+            <rect x="0" y="0" width="11" height="22"/>
+          </clipPath>
+        </defs>
+        <path d="${path}" fill="none" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>
+        <path d="${path}" fill="${fill}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round" clip-path="url(#${id})"/>
+      </svg>`;
+  }
+
+  function renderStars(rating) {
+    let html = "";
+    for (let i = 1; i <= 5; i++) {
+      if (rating >= i) html += starSvg("full");
+      else if (rating >= i - 0.5) html += starSvg("half");
+      else html += starSvg("empty");
+    }
+    return html;
+  }
+
+  // ===== Patient Experience (2-line stack: label on top, rating row below) =====
+  function renderPatientExperience() {
+    const { rating, percentRated } = data.patientExperience;
+    document.getElementById("pex-card").innerHTML = `
+      <div class="pex-label">Patient Experience Rating</div>
+      <div class="pex-row">
+        <span class="stars" aria-label="${rating} out of 5 stars">${renderStars(rating)}</span>
+        <span class="pex-score">${rating}</span>
+        <span class="pex-context">from <strong>${percentRated}%</strong> of visits rated</span>
+      </div>
+    `;
+  }
+
+  // ===== Stat card builder =====
+  function statCard({ metricName, label, value, suffix = "", viz = "", sub }) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "stat-card";
+    btn.innerHTML = `
+      <div class="stat-label">${label}</div>
+      <div class="stat-value">
+        <span>${value}</span>${suffix ? `<span class="stat-suffix">${suffix}</span>` : ""}
+      </div>
+      ${viz}
+      <div class="stat-sub">${sub}</div>
+    `;
+    btn.addEventListener("click", () => console.log(metricName));
+    return btn;
+  }
+
+  function peerBar(percentile) {
+    return `
+      <div class="peer-bar" role="img" aria-label="${percentile}th percentile vs peers">
+        <div class="peer-bar-fill" style="width: ${percentile}%"></div>
+        <div class="peer-bar-marker" style="left: ${percentile}%"></div>
+      </div>
+    `;
+  }
+
+  function sweetSpotBar(value, lo, hi) {
+    const width = hi - lo;
+    return `
+      <div class="sweet-bar" role="img" aria-label="Value ${value}, sweet spot ${lo} to ${hi}">
+        <div class="sweet-bar-zone" style="left: ${lo}%; width: ${width}%"></div>
+        <div class="sweet-bar-marker" style="left: ${value}%"></div>
+      </div>
+    `;
+  }
+
+  // ===== Communication =====
+  function renderCommunication() {
+    const grid = document.getElementById("grid-comm");
+    const m = data.communication.messageResponse;
+    const r = data.communication.refillResponse;
+
+    grid.appendChild(statCard({
+      metricName: "messageResponse",
+      label: "Message response time",
+      value: m.display,
+      suffix: "median",
+      viz: peerBar(m.peerPercentile),
+      sub: `Faster than ${m.peerPercentile}% of peers`
+    }));
+
+    grid.appendChild(statCard({
+      metricName: "refillResponse",
+      label: "Refill response time",
+      value: r.display,
+      suffix: "median",
+      viz: peerBar(r.peerPercentile),
+      sub: `Faster than ${r.peerPercentile}% of peers`
+    }));
+  }
+
+  // ===== Engagement =====
+  function renderEngagement() {
+    const grid = document.getElementById("grid-eng");
+    const { noShow, lateCancel, retention } = data.engagement;
+
+    grid.appendChild(statCard({
+      metricName: "noShow",
+      label: "Patients didn't show",
+      value: `${noShow.rate}%`,
+      sub: `Peer median ${noShow.peerMedian}% · ${noShow.count} of ${noShow.total} visits`
+    }));
+
+    grid.appendChild(statCard({
+      metricName: "lateCancel",
+      label: "Cancelled <24h before",
+      value: `${lateCancel.rate}%`,
+      sub: `Peer median ${lateCancel.peerMedian}% · ${lateCancel.count} of ${lateCancel.total} visits`
+    }));
+
+    grid.appendChild(statCard({
+      metricName: "retention",
+      label: "Patients staying with you",
+      value: `${retention.rate}%`,
+      suffix: "retained",
+      sub: `Peer median ${retention.peerMedian}% · ${retention.activePatients} active patients`
+    }));
+  }
+
+  // ===== Visit time =====
+  function renderVisitTime() {
+    const grid = document.getElementById("grid-visit");
+    const { utilization, avgDuration, aiScribe } = data.visitTime;
+
+    grid.appendChild(statCard({
+      metricName: "scheduledTimeUsed",
+      label: "Scheduled time used",
+      value: `${utilization.value}%`,
+      viz: sweetSpotBar(utilization.value, utilization.sweetSpotMin, utilization.sweetSpotMax),
+      sub: `Sweet spot ${utilization.sweetSpotMin}–${utilization.sweetSpotMax}%`
+    }));
+
+    grid.appendChild(statCard({
+      metricName: "avgVisitDuration",
+      label: "Avg visit duration",
+      value: `${avgDuration.actual} min`,
+      sub: `Scheduled for ${avgDuration.scheduled} min`
+    }));
+
+    grid.appendChild(statCard({
+      metricName: "aiScribeUsage",
+      label: "AI scribe usage",
+      value: `${aiScribe.hoursSaved} hrs saved`,
+      sub: `${aiScribe.percentOfVisits}% of visits used scribe`
+    }));
+  }
+
+  // ===== Panel composition =====
+  function renderPanelComposition() {
+    const card = document.getElementById("panel-comp");
+    const max = Math.max(...data.panelComposition.map(d => d.percent));
+    const rows = data.panelComposition.map(d => {
+      const width = (d.percent / max) * 100;
+      return `
+        <div class="panel-row">
+          <div class="panel-row-top">
+            <span class="panel-row-label">${d.label}</span>
+            <span class="panel-row-pct">${d.percent}%</span>
+          </div>
+          <div class="panel-track">
+            <div class="panel-fill" style="width: ${width}%; background: ${d.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="panel-card-header">
+        <div class="panel-card-title">Panel composition</div>
+        <div class="panel-card-sub">By visit type</div>
+      </div>
+      <div class="panel-rows">${rows}</div>
+    `;
+
+    // Make whole panel card clickable too
+    card.style.cursor = "pointer";
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.addEventListener("click", () => console.log("panelComposition"));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        console.log("panelComposition");
+      }
+    });
+  }
+
+  // ===== Inbox (Messages + Tasks) =====
+  function renderInbox() {
+    const msgList = document.getElementById("msg-list");
+    data.inbox.messages.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "msg-item";
+      btn.innerHTML = `
+        <div class="msg-avatar">${m.initials}</div>
+        <div class="msg-body">
+          <div class="msg-name">${m.name}</div>
+          <div class="msg-snippet">${m.snippet}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => console.log("message", m.name));
+      msgList.appendChild(btn);
+    });
+
+    const taskList = document.getElementById("task-list");
+    data.inbox.tasks.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "task-item";
+      btn.innerHTML = `
+        <div class="task-icon" aria-hidden="true"></div>
+        <div class="task-body">
+          <div class="task-title">${t.title}</div>
+          <div class="task-meta">${t.meta}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => console.log("task", t.title));
+      taskList.appendChild(btn);
+    });
+  }
+
+  // ===== Today's Schedule =====
+  function formatHourLabel(h) {
+    const period = h >= 12 ? "pm" : "am";
+    const display = ((h + 11) % 12) + 1; // 0→12, 13→1, etc.
+    return display + period;
+  }
+  function formatApptTime(start) {
+    const h24 = Math.floor(start);
+    const m = Math.round((start - h24) * 60);
+    const period = h24 >= 12 ? "pm" : "am";
+    const h12 = ((h24 + 11) % 12) + 1;
+    return `${h12}:${String(m).padStart(2, "0")}${period}`;
+  }
+  function renderSchedule() {
+    const { startHour, endHour, appointments } = data.schedule;
+    const HOUR_PX = 56; // must match .schedule-hour height
+
+    // Date header — use the page's current date (per system context: 2026-05-14)
+    const d = new Date(2026, 4, 14); // Month is 0-indexed; May = 4
+    const dayName = d.toLocaleDateString("en-US", { weekday: "long" });
+    const monthName = d.toLocaleDateString("en-US", { month: "long" });
+    document.getElementById("schedule-date").textContent =
+      `${dayName}, ${monthName} ${d.getDate()}`;
+
+    const grid = document.getElementById("schedule-grid");
+    grid.style.height = ((endHour - startHour) * HOUR_PX) + "px";
+
+    // Hour rows
+    for (let h = startHour; h < endHour; h++) {
+      const row = document.createElement("div");
+      row.className = "schedule-hour";
+      row.style.position = "absolute";
+      row.style.top = ((h - startHour) * HOUR_PX) + "px";
+      row.style.left = "0";
+      row.style.right = "0";
+      row.style.height = HOUR_PX + "px";
+      row.innerHTML = `<span class="schedule-hour-label">${formatHourLabel(h)}</span>`;
+      grid.appendChild(row);
+    }
+
+    // Appointments (absolute, layered on top)
+    appointments.forEach((appt) => {
+      const top = (appt.start - startHour) * HOUR_PX + 4;
+      const height = (appt.end - appt.start) * HOUR_PX - 6;
+      const block = document.createElement("button");
+      block.type = "button";
+      block.className = "schedule-appt";
+      block.style.top = top + "px";
+      block.style.height = height + "px";
+      block.innerHTML = `
+        <div class="schedule-appt-name">${appt.name}</div>
+        <div class="schedule-appt-meta">${formatApptTime(appt.start)} · ${appt.type}</div>
+      `;
+      block.addEventListener("click", () =>
+        console.log("appointment", appt.name, formatApptTime(appt.start))
+      );
+      grid.appendChild(block);
+    });
+  }
+
+  // ===== Boot =====
+  // Greeting based on local time
+  (function setGreeting() {
+    const h = new Date().getHours();
+    const partOfDay = h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+    document.getElementById("greeting").textContent =
+      `Good ${partOfDay}, ${data.providerName}`;
+  })();
+  document.getElementById("greeting-period").textContent = data.period;
+  renderPatientExperience();
+  renderInbox();
+  renderCommunication();
+  renderEngagement();
+  renderVisitTime();
+  renderPanelComposition();
+  renderSchedule();
+</script>
+</body>
+</html>
