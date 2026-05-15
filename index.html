@@ -27,12 +27,12 @@
     --color-brand-nav-active: #3B5FE0;
     --color-brand-button: #14296B;
 
-    /* Clinical teal palette */
-    --color-teal-900: #0F6E56;
-    --color-teal-700: #1D9E75;
-    --color-teal-500: #5DCAA5;
-    --color-teal-300: #9FE1CB;
-    --color-teal-tint: rgba(29, 158, 117, 0.25);
+    /* Accent palette (cobalt — matches the sidebar brand color) */
+    --color-accent-900: #0F2A85;
+    --color-accent-700: #1E47CC;
+    --color-accent-500: #5B7FE5;
+    --color-accent-300: #B0C2F0;
+    --color-accent-tint: rgba(30, 71, 204, 0.18);
 
     /* Star */
     --color-star-fill: #EF9F27;
@@ -189,7 +189,7 @@
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
-    background: var(--color-teal-900);
+    background: var(--color-accent-900);
     color: #FFFFFF;
     border-radius: 999px;
     font-size: 10px;
@@ -403,7 +403,7 @@
   .inbox-link {
     font-size: 12px;
     font-weight: 500;
-    color: var(--color-teal-900);
+    color: var(--color-accent-900);
     text-decoration: none;
   }
   .inbox-link:hover { text-decoration: underline; }
@@ -432,7 +432,7 @@
   .msg-avatar {
     width: 32px; height: 32px;
     border-radius: 50%;
-    background: var(--color-teal-900);
+    background: var(--color-accent-900);
     color: #FFFFFF;
     display: grid;
     place-items: center;
@@ -553,7 +553,7 @@
     border-color: var(--color-border-secondary);
   }
   .stat-card:focus-visible {
-    outline: 2px solid var(--color-teal-700);
+    outline: 2px solid var(--color-accent-700);
     outline-offset: 2px;
   }
   .stat-card:active { transform: translateY(0.5px); }
@@ -595,7 +595,7 @@
   .peer-bar-fill {
     position: absolute;
     top: 0; left: 0; bottom: 0;
-    background: var(--color-teal-700);
+    background: var(--color-accent-700);
     border-radius: 999px;
   }
   .peer-bar-marker {
@@ -620,7 +620,7 @@
   .sweet-bar-zone {
     position: absolute;
     top: 0; bottom: 0;
-    background: var(--color-teal-tint);
+    background: var(--color-accent-tint);
     border-radius: 999px;
   }
   .sweet-bar-marker {
@@ -674,8 +674,8 @@
     border-radius: 50%;
     background: currentColor;
   }
-  .health-badge[data-tone="good"]    { background: rgba(29, 158, 117, 0.12); color: var(--color-teal-900); }
-  .health-badge[data-tone="neutral"] { background: rgba(29, 158, 117, 0.08); color: var(--color-teal-900); }
+  .health-badge[data-tone="good"]    { background: rgba(30, 71, 204, 0.12); color: var(--color-accent-900); }
+  .health-badge[data-tone="neutral"] { background: rgba(30, 71, 204, 0.08); color: var(--color-accent-900); }
   .health-badge[data-tone="warn"]    { background: rgba(239, 159, 39, 0.14); color: var(--color-star-stroke); }
   .panel-rows {
     display: flex;
@@ -691,7 +691,7 @@
   }
   .panel-row-label { color: var(--color-text-primary); }
   .panel-row-pct {
-    color: var(--color-teal-900);
+    color: var(--color-accent-900);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
@@ -734,7 +734,7 @@
   .schedule-fullview {
     font-size: 12px;
     font-weight: 500;
-    color: var(--color-teal-900);
+    color: var(--color-accent-900);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -768,8 +768,8 @@
     position: absolute;
     left: 44px;
     right: 4px;
-    background: var(--color-teal-tint);
-    border-left: 2px solid var(--color-teal-700);
+    background: var(--color-accent-tint);
+    border-left: 2px solid var(--color-accent-700);
     border-radius: 6px;
     padding: 3px 8px 5px;
     cursor: pointer;
@@ -985,10 +985,10 @@
       aiScribe:     { hoursSaved: 4.2, percentOfVisits: 73 }
     },
     panelComposition: [
-      { label: "Weight loss only",    percent: 66, color: "#0F6E56" },
-      { label: "Wellness Plus",       percent: 18, color: "#1D9E75" },
-      { label: "Non-WL medications",  percent: 10, color: "#5DCAA5" },
-      { label: "Pediatrics",          percent: 6,  color: "#9FE1CB" }
+      { label: "Weight loss only",    percent: 66, color: "#0F2A85" },
+      { label: "Wellness Plus",       percent: 18, color: "#1E47CC" },
+      { label: "Non-WL medications",  percent: 10, color: "#5B7FE5" },
+      { label: "Pediatrics",          percent: 6,  color: "#B0C2F0" }
     ],
     inbox: {
       messages: [
